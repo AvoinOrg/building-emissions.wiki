@@ -13,11 +13,11 @@ Since there are many datasets involved in this analysis from different sources, 
 
 ```json
 {
-    "continent_name": "The common name of the continent in English",
-    "country_name": "The common name of the country in English",
+    "climate_zone": "The climate zone of the feature",
+    "country_area": "The area of the country in meters squared",
     "emission_factor": "Emission factor in tonnes CO2 per GWh",
-    "iso3_code": "The ISO alpha-3 code for the country",
     "hfa_factor": "Heated floor area factor, the percentage of floor area that is heated",
+    "m2_area": "The area of the feature in meters squared",
     "oheg_factor": "On-site heating energy generation factor, the percentage of of non-district heating",
     "ohfa_factor": "On-site heated floor area factor, the percentage of non-district heated floor area, product of oheg and hfa",
     "pop_density": "Population density"
@@ -48,3 +48,4 @@ To keep things clean, attribute names use two parts: `<adjective>_<noun>`.
 
 
 ## Geography
+
