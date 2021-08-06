@@ -10,7 +10,7 @@ The repository and this wiki are organised based on the activity that causes emi
 
 ## Contributing
 
-See the main [readme]() file in the repository for getting the project up and running. This project uses a containerised environment as well as a virtual environment for python packages -- the main readme file also outlines the impacts of this set-up on the workflow.
+See the main [readme](https://github.com/AvoinOrg/building-emissions/blob/master/README.md) file in the repository for getting the project up and running. This project uses a containerised environment as well as a virtual environment for python packages -- the main readme file also outlines the impacts of this set-up on the workflow.
 
 ### Branching strategy
 
