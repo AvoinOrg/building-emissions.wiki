@@ -29,9 +29,9 @@ To keep things clean, attribute names use two parts: `<adjective>_<noun>`.
 * `adjective` and `noun` are separated by an underscore `_`
 
 > **Tips**
-> Use the `<adjective>_<noun>` convention when adding new attributes to this project.
-> Try to keep attribute names under 20 characters (see [examples](#examples) for how to maintain descriptivity with this constraint)
-> Append new attribute names and description to the appropriate list ([heating analysis schema](heating#schema)) in alphabetical order (add units in the description!).
+> * Use the `<adjective>_<noun>` convention when adding new attributes to this project.
+> * Try to keep attribute names under 20 characters (see [examples](#examples) for how to maintain descriptivity with this constraint)
+> * Append new attribute names and description to the appropriate list (heating analysis schema found [here](heating#schema)) in alphabetical order (add units in the description!).
 
 #### Examples
 

@@ -1,5 +1,7 @@
 # Building Emissions from Heating
 
+This page describes the analysis of emissions from heating buildings.
+
 ## Contents
 
 * [Schema](#schema)
@@ -26,16 +28,6 @@ Before working with raw data, make sure to parse column names first to make quer
 }
 ```
 
-> Check out the [Attribute naming conventions](home#attribute-naming-conventions) in the main page before making a new feature column.
-> Append new attribute names and description to this list in alphabetical order (add units in the description!).
-
-#### Examples
-
-* `iso3_code` is a _code_ (noun) that is of type _iso3_ (adjective).
-* `country_name` is a _name_ (noun) that is of type _country_ (adjective)
-* `pop_density` is a _density_ (noun) that is of type _population_ shortened to _pop_ (adjective)
-* `ohfa_factor` is a _factor_ (aka coefficient) that is of type _ohfa_ (which is an acronym for 'on-site heated floor area')
-
-
-## Geography
-
+> **Tips**
+> * Check out the [Attribute naming conventions](home#attribute-naming-conventions) in the main page before making a new feature column.
+> * Append new attribute names and description to this list in alphabetical order (add units in the description!).
