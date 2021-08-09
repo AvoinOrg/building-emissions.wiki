@@ -6,6 +6,7 @@ This page describes the analysis of emissions from heating buildings.
 
 * [Schema](#schema)
 * [Datasets](#datasets)
+* [Analysis](#analysis)
 
 ## Schema
 
@@ -35,7 +36,7 @@ Before working with raw data, make sure to parse column names first to make quer
 
 ## Datasets
 
-|Dataset | Provider/Link | Usage |
+| Dataset name | Provider/Link | Usage |
 | :--- | :--- | :--- |
 | GADM | [GADM](https://gadm.org/download_world.html) | Defines the country boarders |
 | Thermal climate zones of the world | [FAO](https://data.apps.fao.org/map/catalog/srv/eng/catalog.search?id=14056&currTab=simple#/metadata/68790fd0-690c-11db-a5a5-000d939bc5d8) | Defines global climate variation |
@@ -43,3 +44,27 @@ Before working with raw data, make sure to parse column names first to make quer
 | Gross floor area FIN | [Statisticts Finland](https://pxnet2.stat.fi:443/PXWeb/sq/bbbc87b2-eab7-477e-8ef2-c6f161bb3b65) | Basis for estimating global floor areas (Updated 2020) |
 | Gross floor area FIN | [./data/Buildings/FIN\*2019\*.csv](this link needs updating) | As above, 2019 |
 | Natural Earth Countries | [Admin 0 - Countries version 4.1.0](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/) | Used to map countries to continents
+
+## Analysis
+
+Here the analysis is outlined in order of the steps performed. In general the subsections here mirror the project models used in the analysis.
+
+### Parse
+
+The data come from many sources so the first step is to transform the columns names to make the analysis easier to manage.
+
+**Input datasets:**
+
+In this table, external datasets are named, datasets created as a part of the analysis are marked with a star (\*).
+
+| Dataset name | Name used in the analysis | Geometry | Original attribute names | Attribute names used in the analysis | data types |
+| :--- | :--- | :--- | :---| :--- | :---|
+| CT\* | `ct_countries` | no geometry | "name", "alpha2", "alpha3" | "country_name", "iso2_code", "iso3_code" | "string", "string", "string" |
+| Avoin\* | `countries_data` | no geometry | "Alpha-3 code", "Name", "Population density", "Emission factor tCO2/GWh" | "iso3_code", "country_name", "pop_density", "emission_factor" | "string", "string", "float64", "float64" |
+| Avoin\* | `manual_continents_data` | no geometry | "Alpha-3 code", "Name", "Closest continent" | "iso3_code", "country_name", "continent_name" | "string", "string", "string" | |
+| Natural Earth Countries | `ne_continents_data` |  no geometry | "CONTINENT", "ADM0_A3" | "continent_name", "iso3_code" | |
+| Avoin\* | `ohfa_data` | no geometry | "Continent", "On-site heating energy generation factors", "Heated floor area factors", "On-site heated floor area factor" | "continent_name", "oheg_factor", "hfa_factor", "ohfa_factor" | |
+
+\* CT: dataset has been provided by climate trace
+
+\* Avoin: dataset has been created as a part of the analysis

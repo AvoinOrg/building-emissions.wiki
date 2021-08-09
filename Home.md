@@ -14,11 +14,19 @@ See the main [readme](https://github.com/AvoinOrg/building-emissions/blob/master
 
 ### Branching strategy
 
+Building emissions:
+
 * `update/x` - update architecture, code refactoring, etc.
 * `feature/x` - implements a feature
 * `fix/x` - fixes something
 * `document/x` - updates documentation, README, etc.
 * `test/x` - adds a test case
+
+Building emissions wiki:
+
+* Only `master` branch is rendered on github wiki
+
+> Tip: For rendering the wiki files locally, try the python package `grip`.
 
 ### Attribute naming conventions
 
