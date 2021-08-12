@@ -21,6 +21,7 @@ Before working with raw data, make sure to parse column names first to make quer
     "country_area": "The area of the country in meters squared",
     "country_name": "The common name of the country in English",
     "emission_factor": "Emission factor in tonnes CO2 per GWh",
+    "heating_demand_factor": "Heating demand factor in GWh per meters squared, annually",
     "hfa_factor": "Heated floor area factor, the percentage of floor area that is heated",
     "iso3_code": "The ISO alpha-3 code for the country",
     "m2_area": "The area of the feature in meters squared",
@@ -59,11 +60,12 @@ In this table, external datasets are named, datasets created as a part of the an
 
 | Dataset name | Name used in the analysis | Geometry | Original attribute names | Attribute names used in the analysis | data types |
 | :--- | :--- | :--- | :---| :--- | :---|
-| CT\* | `ct_countries` | no geometry | "name", "alpha2", "alpha3" | "country_name", "iso2_code", "iso3_code" | "string", "string", "string" |
+| CT\* | `climatetrace_countries` | no geometry | "name", "alpha2", "alpha3" | "country_name", "iso2_code", "iso3_code" | "string", "string", "string" |
 | Avoin\* | `countries_data` | no geometry | "Alpha-3 code", "Name", "Population density", "Emission factor tCO2/GWh" | "iso3_code", "country_name", "pop_density", "emission_factor" | "string", "string", "float64", "float64" |
-| Avoin\* | `manual_continents_data` | no geometry | "Alpha-3 code", "Name", "Closest continent" | "iso3_code", "country_name", "continent_name" | "string", "string", "string" | |
-| Natural Earth Countries | `ne_continents_data` |  no geometry | "CONTINENT", "ADM0_A3" | "continent_name", "iso3_code" | |
-| Avoin\* | `ohfa_data` | no geometry | "Continent", "On-site heating energy generation factors", "Heated floor area factors", "On-site heated floor area factor" | "continent_name", "oheg_factor", "hfa_factor", "ohfa_factor" | |
+| Avoin\* | `heating_demand_data` | no geometry | "Climate zone", "\[GWh/(m2,a)\]" | "climate_zone", "heating_demand_factor" | "int64", "float64" |
+| Avoin\* | `manual_continents_data` | no geometry | "Alpha-3 code", "Name", "Closest continent" | "iso3_code", "country_name", "continent_name" | "string", "string", "string" |
+| Natural Earth Countries | `ne_countries_continents` |  no geometry | "CONTINENT", "ADM0_A3" | "continent_name", "iso3_code" | "string", "string" |
+| Avoin\* | `on_site_heat_data` | no geometry | "Continent", "On-site heating energy generation factors", " Heated floor area factors", "on-site heated floor area factor" | "continent_name", "oheg_factor", "hfa_factor", "ohfa_factor" | "string", "float64", "float64", "float64" |
 
 \* CT: dataset has been provided by climate trace
 
