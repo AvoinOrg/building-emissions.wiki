@@ -8,6 +8,11 @@ This page describes the analysis of emissions from heating buildings.
 * [Raw Datasets](#raw-datasets)
 * [Analysis](#analysis)
     - [Ingest](#ingest)
+    - [Aggregate](#aggregate)
+    - [Calculate](#calculate)
+        + [Floor Area Estimates](#floor-area-estimates)
+        + [Emissions Estimates](#emissions-estimates)
+    -  [Assemble](assemble)
 
 ## Attributes
 
@@ -22,6 +27,7 @@ Before working with raw data, make sure to parse column names first to make quer
     "country_area": "The area of the country in meters squared",
     "country_name": "The common name of the country in English",
     "emission_factor": "Emission factor in tonnes CO2 per GWh",
+    "estimated_floor_area": "The estimated (building) floor area in meters squared",
     "gross_floor_area": "Gross floor area measured in m2",
     "heating_demand_factor": "Heating demand factor in GWh per meters squared, annually",
     "hfa_factor": "Heated floor area factor, the percentage of floor area that is heated",
@@ -77,3 +83,57 @@ The datasets containing area have been pre-computed with GIS software. Porting t
 \* CT: dataset has been provided by climate trace
 
 \* Avoin: dataset has been created as a part of the analysis
+
+## Aggregate
+
+The aggregation steps are catalogued in the main Jupyter Notebook of the project. The aggregated dataset separates countries into climate zones so there are multiple rows for each country after this step. Each row from this dataset is referred to as a "country-climate-zone" in this documentation.
+
+## Calculate
+
+There are two things to calculate: floor area estimates for the country-climate-zone and the emissions estimates for the country-climate-zone.
+
+### Floor Area Estimates
+
+Estimates is based on the predictors:
+
+&nbsp; &nbsp; ***area_ratio = f&alpha;<sub>r</sub> / c&alpha;<sub>r</sub>***
+
+&nbsp; &nbsp; ***population_ratio = &rho;<sub>i</sub> / &rho;<sub>r</sub>***
+
+where,
+
+&nbsp; &nbsp; ***f&alpha;<sub>r</sub>*** is the floor area from the reference country
+
+&nbsp; &nbsp; ***c&alpha;<sub>r</sub>*** is the country area from the reference country
+
+&nbsp; &nbsp; ***&rho;<sub>r</sub>*** is the population density from the reference country
+
+&nbsp; &nbsp; ***&rho;<sub>i</sub>*** is the population density from country ***i*** .
+
+
+The estimated floor area is then:
+
+&nbsp; &nbsp; ***estimated_floor_area = area_ratio &nbsp;x&nbsp; population_ratio &nbsp;x&nbsp; c&alpha;<sub>i</sub>***
+
+where,
+
+&nbsp; &nbsp; ***c&alpha;<sub>i</sub>*** is the country area from the country ***i*** .
+
+This formula can also be thought of in terms of a 'baseline ratio':
+
+
+&nbsp; &nbsp; ***baseline_ratio = area_ratio &nbsp;x&nbsp; (population_ratio / &rho;<sub>i</sub>)***
+
+then,
+
+&nbsp; &nbsp; ***estimated_floor_area = baseline_ratio &nbsp;x&nbsp; &rho;<sub>i</sub> &nbsp;x&nbsp; c&alpha;<sub>i</sub>*** .
+
+> Note: this is designed with a single reference country in mind.
+> 
+> Attention! Make sure the inputs to the ratios all have the same units!
+
+### Emissions Estimates
+
+## Assemble
+
+In this step, the emissions for each country are summed and the data is cleaned up ready for production.
