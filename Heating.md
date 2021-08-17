@@ -11,7 +11,7 @@ This page describes the analysis of emissions from heating buildings.
     - [Aggregate](#aggregate)
     - [Calculate](#calculate)
         + [Floor Area Estimates](#floor-area-estimates)
-        + [Emissions Estimates](#emissions-estimates)
+        + [Emission Estimates](#emission-estimates)
     -  [Assemble](assemble)
 
 ## Attributes
@@ -27,6 +27,7 @@ Before working with raw data, make sure to parse column names first to make quer
     "country_area": "The area of the country in meters squared",
     "country_name": "The common name of the country in English",
     "emission_factor": "Emission factor in tonnes CO2 per GWh",
+    "estimated_emissions": "Emission estimation in tonnes CO2",
     "estimated_floor_area": "The estimated (building) floor area in meters squared",
     "gross_floor_area": "Gross floor area measured in m2",
     "heating_demand_factor": "Heating demand factor in GWh per meters squared, annually",
@@ -96,9 +97,9 @@ There are two things to calculate: floor area estimates for the country-climate-
 
 Estimates is based on the predictors:
 
-&nbsp; &nbsp; ***area_ratio = f&alpha;<sub>r</sub> / c&alpha;<sub>r</sub>***
+&nbsp; &nbsp; ***area_ratio*** = ***f&alpha;<sub>r</sub>*** / ***c&alpha;<sub>r</sub>***
 
-&nbsp; &nbsp; ***population_ratio = &rho;<sub>i</sub> / &rho;<sub>r</sub>***
+&nbsp; &nbsp; ***population_ratio<sub>i</sub>*** = ***&rho;<sub>i</sub>*** / ***&rho;<sub>r</sub>***
 
 where,
 
@@ -113,7 +114,7 @@ where,
 
 The estimated floor area is then:
 
-&nbsp; &nbsp; ***estimated_floor_area = area_ratio &nbsp;x&nbsp; population_ratio &nbsp;x&nbsp; c&alpha;<sub>i</sub>***
+&nbsp; &nbsp; ***estimated_floor_area<sub>i</sub>*** = ***area_ratio*** &nbsp;x&nbsp; ***population_ratio*** &nbsp;x&nbsp; ***c&alpha;<sub>i</sub>***
 
 where,
 
@@ -121,18 +122,32 @@ where,
 
 This formula can also be thought of in terms of a 'baseline ratio':
 
-
-&nbsp; &nbsp; ***baseline_ratio = area_ratio &nbsp;x&nbsp; (population_ratio / &rho;<sub>i</sub>)***
+&nbsp; &nbsp; ***baseline_ratio*** = ***area_ratio*** &nbsp;x&nbsp; (***population_ratio*** / ***&rho;<sub>i</sub>***)
 
 then,
 
-&nbsp; &nbsp; ***estimated_floor_area = baseline_ratio &nbsp;x&nbsp; &rho;<sub>i</sub> &nbsp;x&nbsp; c&alpha;<sub>i</sub>*** .
+&nbsp; &nbsp; ***estimated_floor_area<sub>i</sub>*** = ***baseline_ratio*** &nbsp;x&nbsp; ***&rho;<sub>i</sub>*** &nbsp;x&nbsp; ***c&alpha;<sub>i</sub>*** .
 
 > Note: this is designed with a single reference country in mind.
 > 
 > Attention! Make sure the inputs to the ratios all have the same units!
 
-### Emissions Estimates
+### Emission Estimates
+
+Emissions are estimated based on the following linear formula:
+
+&nbsp; &nbsp; ***estimated_emissions<sub>i</sub>*** = ***&alpha;<sub>i</sub>*** &nbsp;x&nbsp; ***&sigma;<sub>i</sub>*** &nbsp;x&nbsp; ***&tau;<sub>i</sub>*** &nbsp;x&nbsp; ***&omega;<sub>i</sub>***
+
+where,
+
+&nbsp; &nbsp; ***&alpha;<sub>i</sub>***  is the estimated floor area of area ***i***
+
+&nbsp; &nbsp; ***&sigma;<sub>i</sub>*** is the on-site heated floor area factor of country ***i***
+
+&nbsp; &nbsp; ***&tau;<sub>i</sub>***  is the heating demand factor in GWh per meters squared for country ***i***
+
+&nbsp; &nbsp; ***&omega;<sub>i</sub>***  is the emission factor in tonnes CO2 per GWh for country ***i*** .
+
 
 ## Assemble
 
