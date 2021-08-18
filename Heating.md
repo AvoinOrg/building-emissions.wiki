@@ -29,6 +29,7 @@ Before working with raw data, make sure to parse column names first to make quer
     "emission_factor": "Emission factor in tonnes CO2 per GWh",
     "estimated_emissions": "Emission estimation in tonnes CO2",
     "estimated_floor_area": "The estimated (building) floor area in meters squared",
+    "estimated_heat_demand": "The estimated heating demand for a given area, product of estimated_floor_area and heating_demand_factor",
     "gross_floor_area": "Gross floor area measured in m2",
     "heating_demand_factor": "Heating demand factor in GWh per meters squared, annually",
     "hfa_factor": "Heated floor area factor, the percentage of floor area that is heated",
@@ -37,7 +38,10 @@ Before working with raw data, make sure to parse column names first to make quer
     "observation_year": "Year of observation of statistics",
     "oheg_factor": "On-site heating energy generation factor, the percentage of of non-district heating",
     "ohfa_factor": "On-site heated floor area factor, the percentage of non-district heated floor area, product of oheg and hfa",
-    "pop_density": "Population density"
+    "pop_density": "Population density",
+    "total_estimated_floor_area": "Aggregated estimated floor area estimates by country",
+    "total_estimated_heat_demand": "Aggregated estimated heat demand estimates by country",
+    "total_estimated_emissions": "Aggregated estimated emission estimates by country"
 }
 ```
 
